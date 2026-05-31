@@ -1,0 +1,65 @@
+﻿@model lab1.leks.Models.kalkulator
+
+@{
+    ViewBag.Title = "Калькулятор";
+}
+
+<h2>Калькулятор (вариант 5А)</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
+
+    <div>
+        @Html.LabelFor(m => m.Operand1)
+        @Html.TextBoxFor(m => m.Operand1, new { @class = "textBoxStyle" })
+        @Html.ValidationMessageFor(m => m.Operand1, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Operand2)
+        @Html.TextBoxFor(m => m.Operand2, new { @class = "textBoxStyle" })
+        @Html.ValidationMessageFor(m => m.Operand2, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Operation)
+        @Html.ListBoxFor(m => m.Operation, new SelectList(new[]
+        {
+            new { Value = "+", Text = "+" },
+            new { Value = "-", Text = "-" },
+            new { Value = "*", Text = "*" },
+            new { Value = "/", Text = "/" }
+        }, "Value", "Text"), new { size = 4 })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Result)
+        @Html.TextBoxFor(m => m.Result, new { @readonly = "readonly" })
+    </div>
+
+    <button type="submit" name="buttonAction" value="Calculate">Вычислить</button>
+    <button type="submit" name="buttonAction" value="Clear">Очистить</button>
+}
+
+@if (Model.Result != 0)
+{
+    <hr />
+
+    @Html.ActionLink("Детали операции", "OperationDetails", new
+    {
+        operand1 = Model.Operand1,
+        operand2 = Model.Operand2,
+        operation = Model.Operation,
+        result = Model.Result
+    })
+
+    if (Model.Result == ViewBag.ExpectedResult)
+    {
+        <p style="color: green;">Результат совпадает с ожидаемым (@ViewBag.ExpectedResult).</p>
+    }
+    else
+    {
+        <p style="color: orange;">Результат (@Model.Result) не совпадает с ожидаемым (@ViewBag.ExpectedResult).</p>
+    }
+}
